@@ -1,1 +1,715 @@
 
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2864e8">
+<title>STAR LOGO — Professional Logo Studio</title>
+<style>
+:root{
+  --blue:#2864e8;
+  --blue2:#1746b5;
+  --ink:#172b55;
+  --muted:#77839b;
+  --bg:#f5f7fc;
+  --white:#fff;
+  --line:#e7ebf3;
+  --shadow:0 15px 45px rgba(31,67,130,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:Inter,Arial,sans-serif;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.nav{
+  height:76px;background:rgba(255,255,255,.94);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 6%;position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(15px);
+}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:21px;letter-spacing:-.8px}
+.brand-icon{
+  width:39px;height:39px;border-radius:13px;
+  background:linear-gradient(145deg,#4d83ff,#1746b5);
+  color:white;display:grid;place-items:center;font-size:23px;
+  box-shadow:0 7px 18px #2864e84d;
+}
+.navlinks{display:flex;align-items:center;gap:25px}
+.navlinks button{
+  border:0;background:none;color:#52617e;font-weight:700;
+  font-size:14px;padding:10px 0;
+}
+.navlinks button:hover,.navlinks button.active{color:var(--blue)}
+.nav-cta,.primary{
+  border:0;border-radius:12px;background:linear-gradient(135deg,#4380ff,#2055d4);
+  color:#fff;padding:13px 20px;font-weight:800;
+  box-shadow:0 8px 18px #2864e833;
+}
+.menu-btn{display:none;border:0;background:none;font-size:25px;color:var(--ink)}
+.page{display:none}
+.page.active{display:block}
+.hero{
+  max-width:1200px;margin:auto;padding:75px 25px 45px;
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:45px;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#eaf0ff;color:var(--blue);border-radius:30px;
+  padding:8px 13px;font-size:12px;font-weight:900;letter-spacing:1px;
+}
+.hero h1{font-size:clamp(43px,6vw,72px);line-height:1.04;letter-spacing:-3px;margin:22px 0}
+.hero h1 span{color:var(--blue)}
+.hero p{font-size:17px;line-height:1.8;color:var(--muted);max-width:510px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.secondary{
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:13px 20px;font-weight:800;color:var(--ink);
+}
+.hero-art{
+  min-height:390px;display:grid;place-items:center;position:relative;
+  perspective:900px;overflow:hidden;
+}
+.orbit{
+  width:300px;height:300px;border:1px dashed #b8c9f4;
+  border-radius:50%;position:absolute;animation:orbit 18s linear infinite;
+}
+.orbit:before,.orbit:after{
+  content:"";position:absolute;width:12px;height:12px;border-radius:50%;
+  background:#4d83ff;box-shadow:0 0 22px #2864e8;
+}
+.orbit:before{top:30px;left:45px}
+.orbit:after{bottom:35px;right:35px;background:#8baaff}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.hero-logo{
+  width:220px;height:220px;border-radius:48px;
+  background:linear-gradient(145deg,#fff,#e9efff);
+  box-shadow:20px 25px 55px #294f9d25,-10px -10px 25px white;
+  display:grid;place-items:center;transform:rotateY(-13deg) rotateX(8deg);
+  animation:float 4s ease-in-out infinite;
+  position:relative;z-index:2;
+}
+.hero-logo strong{font-size:55px;color:var(--blue);text-shadow:0 5px 0 #c6d6ff}
+.hero-logo small{font-size:12px;font-weight:900;letter-spacing:4px;color:#7283a7}
+@keyframes float{50%{transform:translateY(-15px) rotateY(13deg) rotateX(-5deg)}}
+.floating{
+  position:absolute;background:white;border:1px solid #edf0f7;
+  border-radius:16px;padding:13px 17px;box-shadow:var(--shadow);
+  font-weight:900;z-index:4;
+}
+.float-one{top:40px;left:3%;color:#2864e8;transform:rotate(-8deg)}
+.float-two{right:1%;bottom:55px;color:#e65a4c;transform:rotate(7deg)}
+.float-three{left:8%;bottom:20px;color:#7d55cf;transform:rotate(-5deg)}
+.section{max-width:1200px;margin:0 auto;padding:55px 25px}
+.section-head{text-align:center;margin-bottom:30px}
+.section-head h2{font-size:34px;letter-spacing:-1.2px;margin:0 0 10px}
+.section-head p{color:var(--muted);margin:0}
+.showcase{
+  overflow:hidden;background:linear-gradient(135deg,#eaf0ff,#f9fbff);
+  border:1px solid #e1e9fc;border-radius:25px;padding:35px 15px;
+  perspective:1000px;
+}
+.brand-ring{
+  display:flex;justify-content:center;align-items:center;gap:35px;
+  flex-wrap:wrap;animation:brandFloat 6s ease-in-out infinite;
+}
+@keyframes brandFloat{50%{transform:translateY(-7px)}}
+.brand-tile{
+  width:135px;height:110px;border-radius:22px;background:white;
+  box-shadow:0 17px 30px #264a9020;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;transform:rotateY(-12deg) rotateX(8deg);
+  transition:.35s;animation:tile 5s ease-in-out infinite;
+}
+.brand-tile:nth-child(even){animation-delay:-2s}
+.brand-tile:hover{transform:rotateY(0) translateY(-12px) scale(1.07)}
+@keyframes tile{50%{transform:rotateY(12deg) rotateX(-5deg) translateY(-8px)}}
+.brand-tile b{font-size:23px;letter-spacing:-1px}
+.brand-tile small{font-size:10px;color:#9aa5bb;letter-spacing:2px}
+.note{text-align:center;color:#8490a6;font-size:12px;margin:18px 0 0}
+.features{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px;
+}
+.feature{
+  background:white;border:1px solid var(--line);border-radius:20px;
+  padding:25px;box-shadow:0 8px 25px #294f9d09;
+}
+.feature-icon{
+  width:48px;height:48px;background:#edf2ff;color:var(--blue);
+  display:grid;place-items:center;border-radius:15px;font-size:23px;
+}
+.feature h3{margin:18px 0 8px}
+.feature p{margin:0;color:var(--muted);line-height:1.65;font-size:14px}
+.footer{
+  background:#14264a;color:#fff;padding:35px 6%;margin-top:50px;
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+.footer small{color:#b7c5e3}
+.page-title{max-width:1200px;margin:35px auto 20px;padding:0 22px}
+.page-title h1{font-size:34px;margin:0 0 8px}
+.page-title p{color:var(--muted);margin:0}
+
+/* EDITOR */
+.editor-layout{
+  max-width:1450px;margin:20px auto 60px;padding:0 18px;
+  display:grid;grid-template-columns:225px minmax(300px,1fr) 235px;gap:15px;
+}
+.panel{
+  background:#fff;border:1px solid var(--line);border-radius:17px;
+  padding:16px;box-shadow:0 7px 25px #294f9d09;min-width:0;
+}
+.panel h3{font-size:14px;margin:2px 0 15px}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tool{
+  background:#f5f7fc;border:1px solid #e9edf6;border-radius:11px;
+  padding:12px 5px;color:#425274;font-size:12px;font-weight:800;
+}
+.tool:hover{background:#eaf0ff;color:var(--blue);border-color:#cbd9ff}
+.field{margin:13px 0}
+.field label{display:block;font-size:11px;font-weight:800;color:#71809c;margin-bottom:7px}
+.field input[type=text],.field input[type=number]{
+  width:100%;padding:11px;border:1px solid var(--line);
+  border-radius:9px;outline:none;color:var(--ink);
+}
+.field input:focus{border-color:var(--blue)}
+.field input[type=color]{width:100%;height:40px;border:0;background:none;cursor:pointer}
+.field input[type=range]{width:100%;accent-color:var(--blue)}
+.workspace{
+  min-width:0;background:#e9edf5;border:1px solid #dfe5ef;
+  border-radius:17px;padding:18px;display:flex;flex-direction:column;
+}
+.workspace-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.workspace-top strong{font-size:13px}
+.workspace-top button{
+  border:1px solid #dce3ef;background:white;padding:9px 12px;
+  border-radius:9px;font-size:12px;font-weight:800;color:#455573;
+}
+.canvas-wrap{
+  width:100%;min-height:390px;display:grid;place-items:center;
+  background-color:#f7f9fd;
+  background-image:linear-gradient(45deg,#edf0f6 25%,transparent 25%),
+   linear-gradient(-45deg,#edf0f6 25%,transparent 25%),
+   linear-gradient(45deg,transparent 75%,#edf0f6 75%),
+   linear-gradient(-45deg,transparent 75%,#edf0f6 75%);
+  background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0;
+  border-radius:12px;overflow:hidden;
+}
+#logoCanvas{width:100%;height:auto;max-height:650px;touch-action:none;display:block}
+.canvas-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.canvas-actions button{
+  flex:1;min-width:100px;border:1px solid #dce3ef;background:white;
+  border-radius:10px;padding:11px 8px;font-size:12px;font-weight:800;color:#455573;
+}
+.canvas-actions .export{background:var(--blue);color:white;border-color:var(--blue)}
+.layer-list{display:flex;flex-direction:column;gap:7px}
+.layer{
+  display:flex;align-items:center;justify-content:space-between;gap:7px;
+  padding:10px;background:#f5f7fc;border-radius:9px;font-size:12px;
+  cursor:pointer;border:1px solid transparent;
+}
+.layer.selected{border-color:#8eafff;background:#edf2ff;color:var(--blue)}
+.layer button{border:0;background:none;color:#d44;font-weight:900}
+.hint{font-size:11px;color:#8490a6;line-height:1.6;margin-top:13px}
+.templates{
+  max-width:1100px;margin:25px auto 60px;padding:0 22px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+}
+.template{
+  background:#fff;border:1px solid var(--line);border-radius:17px;
+  padding:22px;text-align:center;cursor:pointer;transition:.2s;
+}
+.template:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.template-art{
+  height:130px;background:#f1f5ff;border-radius:13px;
+  display:grid;place-items:center;font-size:43px;font-weight:900;color:var(--blue);
+}
+.template h3{margin:13px 0 5px}
+.template p{color:var(--muted);font-size:12px}
+.toast{
+  position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);
+  background:#172b55;color:white;padding:13px 20px;border-radius:12px;
+  opacity:0;pointer-events:none;transition:.3s;z-index:100;
+  box-shadow:var(--shadow);font-size:13px;font-weight:700;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){
+  .editor-layout{grid-template-columns:190px 1fr}
+  .right-panel{grid-column:1/-1}
+  .hero{gap:10px}
+}
+@media(max-width:650px){
+  .nav{padding:0 4%;height:65px}
+  .menu-btn{display:block}
+  .navlinks{
+    display:none;position:absolute;top:65px;left:0;right:0;
+    background:white;padding:15px 22px;box-shadow:var(--shadow);
+    flex-direction:column;align-items:stretch;gap:4px;
+  }
+  .navlinks.open{display:flex}
+  .navlinks button{text-align:left;padding:12px}
+  .nav-cta{display:none}
+  .hero{grid-template-columns:1fr;padding-top:45px;text-align:center}
+  .hero p{margin:auto}
+  .hero-actions{justify-content:center}
+  .hero-art{min-height:310px}
+  .hero-logo{width:180px;height:180px}
+  .orbit{width:250px;height:250px}
+  .features{grid-template-columns:1fr}
+  .section-head h2{font-size:27px}
+  .editor-layout{grid-template-columns:1fr;padding:0 10px}
+  .right-panel{grid-column:auto}
+  .canvas-wrap{min-height:250px}
+  .templates{grid-template-columns:1fr 1fr}
+}
+@media(max-width:400px){.templates{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="brand">
+    <div class="brand-icon">★</div>
+    <span>STAR <span style="color:#2864e8">LOGO</span></span>
+  </div>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <nav class="navlinks" id="navlinks">
+    <button class="active" data-page="home" onclick="showPage('home',this)">Bosh sahifa</button>
+    <button data-page="editor" onclick="showPage('editor',this)">Logo yaratish</button>
+    <button data-page="templates" onclick="showPage('templates',this)">Shablonlar</button>
+    <button data-page="projects" onclick="showPage('projects',this)">Mening logolarim</button>
+  </nav>
+  <button class="nav-cta" onclick="showPage('editor')">Bepul boshlash →</button>
+</header>
+
+<main>
+<section class="page active" id="home">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">✦ PROFESSIONAL LOGO STUDIO</div>
+      <h1>Brendingizga <span>yulduz</span> bo‘ling.</h1>
+      <p>O‘z g‘oyangizni unutilmas logotipga aylantiring. Shakllar, ranglar va matnlar yordamida o‘z dizayningizni yarating.</p>
+      <div class="hero-actions">
+        <button class="primary" onclick="showPage('editor')">✦ Logo yaratish</button>
+        <button class="secondary" onclick="showPage('templates')">Shablonlarni ko‘rish</button>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="orbit"></div>
+      <div class="floating float-one">✦ CREATE</div>
+      <div class="floating float-two">DESIGN</div>
+      <div class="floating float-three">YOUR BRAND</div>
+      <div class="hero-logo">
+        <div style="text-align:center">
+          <strong>★</strong><br>
+          <small>STAR LOGO</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Dunyo brendlaridan ilhom oling</h2>
+      <p>Logotiplar vitrinasidagi 3D uslubdagi namoyish.</p>
+    </div>
+    <div class="showcase">
+      <div class="brand-ring">
+        <div class="brand-tile"><b style="color:#111">NIKE</b><small>SPORT</small></div>
+        <div class="brand-tile"><b style="color:#2873d8">adidas</b><small>SPORT STYLE</small></div>
+        <div class="brand-tile"><b style="color:#222">APPLE</b><small>TECHNOLOGY</small></div>
+        <div class="brand-tile"><b style="color:#e53232">LEGO</b><small>CREATIVITY</small></div>
+        <div class="brand-tile"><b style="color:#164c9b">SONY</b><small>ENTERTAINMENT</small></div>
+        <div class="brand-tile"><b style="color:#df382e">NASA</b><small>SPACE</small></div>
+      </div>
+      <p class="note">Brend nomlari namoyish va ilhom uchun. STAR LOGO ushbu kompaniyalar bilan bog‘liq emas.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>G‘oyangizni logotipga aylantiring</h2>
+      <p>Kerakli vositalar bitta joyda.</p>
+    </div>
+    <div class="features">
+      <div class="feature"><div class="feature-icon">✎</div><h3>Professional muharrir</h3><p>Matnlar, shakllar va ranglarni o‘zingiz xohlagandek joylashtiring.</p></div>
+      <div class="feature"><div class="feature-icon">◇</div><h3>Ijodiy imkoniyatlar</h3><p>Oddiy shakllardan boshlab o‘ziga xos dizaynlar yarating.</p></div>
+      <div class="feature"><div class="feature-icon">↓</div><h3>PNG eksport</h3><p>Tayyor logotipingizni rasm sifatida yuklab oling.</p></div>
+    </div>
+  </section>
+</section>
+
+<section class="page" id="editor">
+  <div class="page-title">
+    <h1>Logo muharriri</h1>
+    <p>O‘z dizayningizni yarating va PNG formatida yuklab oling.</p>
+  </div>
+  <div class="editor-layout">
+    <aside class="panel">
+      <h3>✦ Dizayn vositalari</h3>
+      <div class="tool-grid">
+        <button class="tool" onclick="addText()">＋ Matn</button>
+        <button class="tool" onclick="addShape('rect')">□ Kvadrat</button>
+        <button class="tool" onclick="addShape('circle')">○ Doira</button>
+        <button class="tool" onclick="addShape('triangle')">△ Uchburchak</button>
+        <button class="tool" onclick="addShape('star')">☆ Yulduz</button>
+        <button class="tool" onclick="addShape('line')">／ Chiziq</button>
+      </div>
+      <div class="field">
+        <label>Matnni o‘zgartirish</label>
+        <input id="textValue" type="text" placeholder="Matn kiriting" oninput="updateSelectedText()">
+      </div>
+      <div class="field">
+        <label>Rang</label>
+        <input id="colorValue" type="color" value="#2864e8" oninput="updateColor()">
+      </div>
+      <div class="field">
+        <label>O‘lcham</label>
+        <input id="sizeValue" type="range" min="12" max="130" value="48" oninput="updateSize()">
+      </div>
+      <button class="tool" style="width:100%;margin-top:5px" onclick="deleteSelected()">✕ Tanlangan elementni o‘chirish</button>
+      <p class="hint">Maslahat: elementni tanlang va sichqoncha yoki barmoq bilan suring.</p>
+    </aside>
+
+    <section class="workspace">
+      <div class="workspace-top">
+        <strong>LOGO CANVAS · 700 × 500</strong>
+        <div>
+          <button onclick="clearCanvas()">Tozalash</button>
+          <button onclick="saveProject()">Saqlash</button>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <svg id="logoCanvas" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500">
+          <rect width="700" height="500" fill="#ffffff"/>
+          <g data-id="starter-star" class="design-element" style="cursor:move">
+            <polygon points="350,105 374,160 434,164 388,203 402,262 350,231 298,262 312,203 266,164 326,160"
+              fill="#2864e8"/>
+          </g>
+          <g data-id="starter-text" class="design-element" style="cursor:move">
+            <text x="350" y="325" text-anchor="middle" font-size="58" font-weight="900"
+              font-family="Arial" fill="#172b55">STAR LOGO</text>
+          </g>
+          <g data-id="starter-sub" class="design-element" style="cursor:move">
+            <text x="350" y="365" text-anchor="middle" font-size="17" letter-spacing="7"
+              font-family="Arial" fill="#71809c">YOUR BRAND</text>
+          </g>
+        </svg>
+      </div>
+      <div class="canvas-actions">
+        <button onclick="saveProject()">Saqlash</button>
+        <button onclick="downloadSVG()">SVG yuklash</button>
+        <button class="export" onclick="downloadPNG()">↓ PNG yuklab olish</button>
+      </div>
+    </section>
+
+    <aside class="panel right-panel">
+      <h3>☷ Qatlamlar</h3>
+      <div id="layers" class="layer-list"></div>
+      <p class="hint">Qatlamni tanlash uchun nomiga bosing. O‘chirish uchun × tugmasidan foydalaning.</p>
+      <div class="field">
+        <label>Fon rangi</label>
+        <input id="bgColor" type="color" value="#ffffff" onchange="setBackground(this.value)">
+      </div>
+      <button class="tool" style="width:100%" onclick="deselect()">Tanlovni bekor qilish</button>
+    </aside>
+  </div>
+</section>
+
+<section class="page" id="templates">
+  <div class="page-title">
+    <h1>Logo shablonlari</h1>
+    <p>Birini tanlang va muharrirda o‘zgartiring.</p>
+  </div>
+  <div class="templates">
+    <div class="template" onclick="useTemplate('star')"><div class="template-art">★</div><h3>Star Brand</h3><p>Yulduzli belgi</p></div>
+    <div class="template" onclick="useTemplate('circle')"><div class="template-art">◉</div><h3>Modern Circle</h3><p>Minimal doira</p></div>
+    <div class="template" onclick="useTemplate('letter')"><div class="template-art">A</div><h3>Letter Mark</h3><p>Harfli logo</p></div>
+    <div class="template" onclick="useTemplate('diamond')"><div class="template-art">◆</div><h3>Diamond</h3><p>Geometrik dizayn</p></div>
+    <div class="template" onclick="useTemplate('wave')"><div class="template-art">〰</div><h3>Wave</h3><p>Erkin uslub</p></div>
+    <div class="template" onclick="useTemplate('crown')"><div class="template-art">♛</div><h3>Royal</h3><p>Premium uslub</p></div>
+  </div>
+</section>
+
+<section class="page" id="projects">
+  <div class="page-title">
+    <h1>Mening logolarim</h1>
+    <p>Brauzeringizda saqlangan loyihalaringiz.</p>
+  </div>
+  <div class="section" style="padding-top:10px">
+    <div id="projectList" class="features"></div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div><div class="brand"><div class="brand-icon">★</div>STAR LOGO</div><small>Make Your Brand Shine.</small></div>
+  <small>© 2026 STAR LOGO. All rights reserved.</small>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const svg=document.getElementById('logoCanvas');
+let selected=null;
+let drag=null;
+let itemCounter=0;
+
+function showToast(message){
+  const t=document.getElementById('toast');
+  t.textContent=message;t.classList.add('show');
+  clearTimeout(showToast.timer);
+  showToast.timer=setTimeout(()=>t.classList.remove('show'),2300);
+}
+function toggleMenu(){document.getElementById('navlinks').classList.toggle('open')}
+function showPage(name,button){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(name).classList.add('active');
+  document.querySelectorAll('.navlinks button').forEach(b=>b.classList.remove('active'));
+  const navButton=document.querySelector('[data-page="'+name+'"]');
+  if(navButton)navButton.classList.add('active');
+  document.getElementById('navlinks').classList.remove('open');
+  if(name==='projects')renderProjects();
+  if(name==='editor')refreshLayers();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function makeId(){return 'item-'+Date.now()+'-'+(++itemCounter)}
+function addElement(node){
+  node.setAttribute('data-id',makeId());
+  node.classList.add('design-element');
+  node.style.cursor='move';
+  svg.appendChild(node);
+  selectElement(node);
+  refreshLayers();
+}
+function addText(){
+  const text=prompt('Logotip uchun matn kiriting:','MY BRAND');
+  if(!text)return;
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+  const el=document.createElementNS('http://www.w3.org/2000/svg','text');
+  el.setAttribute('x',350);el.setAttribute('y',250);
+  el.setAttribute('text-anchor','middle');el.setAttribute('font-size',48);
+  el.setAttribute('font-weight','bold');el.setAttribute('font-family','Arial');
+  el.setAttribute('fill','#2864e8');el.textContent=text;
+  g.appendChild(el);addElement(g);
+}
+function addShape(type){
+  const ns='http://www.w3.org/2000/svg';
+  const g=document.createElementNS(ns,'g');
+  const color=document.getElementById('colorValue').value;
+  let el=document.createElementNS(ns,type==='line'?'line':type==='triangle'||type==='star'?'polygon':type);
+  if(type==='rect'){
+    el.setAttribute('x',275);el.setAttribute('y',175);
+    el.setAttribute('width',150);el.setAttribute('height',150);
+    el.setAttribute('rx',12);el.setAttribute('fill',color);
+  }else if(type==='circle'){
+    el.setAttribute('cx',350);el.setAttribute('cy',250);
+    el.setAttribute('r',75);el.setAttribute('fill',color);
+  }else if(type==='triangle'){
+    el.setAttribute('points','350,155 445,330 255,330');el.setAttribute('fill',color);
+  }else if(type==='star'){
+    el.setAttribute('points','350,145 375,220 455,220 390,267 415,345 350,298 285,345 310,267 245,220 325,220');
+    el.setAttribute('fill',color);
+  }else if(type==='line'){
+    el.setAttribute('x1',240);el.setAttribute('y1',250);
+    el.setAttribute('x2',460);el.setAttribute('y2',250);
+    el.setAttribute('stroke',color);el.setAttribute('stroke-width',10);
+    el.setAttribute('stroke-linecap','round');
+  }
+  g.appendChild(el);addElement(g);
+}
+function selectElement(el){
+  if(selected)selected.classList.remove('chosen');
+  selected=el;
+  if(selected)selected.classList.add('chosen');
+  updateControls();refreshLayers();
+}
+function deselect(){
+  if(selected)selected.classList.remove('chosen');
+  selected=null;updateControls();refreshLayers();
+}
+function getGraphic(){
+  if(!selected)return null;
+  return selected.querySelector('text,rect,circle,polygon,line,path,ellipse');
+}
+function updateControls(){
+  const el=getGraphic();
+  if(!el)return;
+  const textInput=document.getElementById('textValue');
+  const colorInput=document.getElementById('colorValue');
+  const sizeInput=document.getElementById('sizeValue');
+  textInput.value=el.tagName.toLowerCase()==='text'?el.textContent:'';
+  const color=el.getAttribute('fill')||el.getAttribute('stroke')||'#2864e8';
+  if(/^#[0-9a-f]{6}$/i.test(color))colorInput.value=color;
+  sizeInput.value=el.getAttribute('font-size')||48;
+}
+function updateSelectedText(){
+  const el=getGraphic();
+  if(el&&el.tagName.toLowerCase()==='text'){
+    el.textContent=document.getElementById('textValue').value;
+    refreshLayers();
+  }
+}
+function updateColor(){
+  const el=getGraphic();if(!el)return;
+  if(el.hasAttribute('stroke')&&!el.hasAttribute('fill'))el.setAttribute('stroke',document.getElementById('colorValue').value);
+  else el.setAttribute('fill',document.getElementById('colorValue').value);
+}
+function updateSize(){
+  const el=getGraphic();if(!el)return;
+  if(el.tagName.toLowerCase()==='text')el.setAttribute('font-size',document.getElementById('sizeValue').value);
+  else{
+    const factor=Number(document.getElementById('sizeValue').value)/48;
+    el.setAttribute('transform','scale('+factor+')');
+    selected.setAttribute('transform','translate('+(350-350*factor)+' '+(250-250*factor)+') scale('+factor+')');
+  }
+}
+function deleteSelected(){
+  if(!selected)return showToast('Avval elementni tanlang.');
+  selected.remove();selected=null;updateControls();refreshLayers();showToast('Element o‘chirildi.');
+}
+function refreshLayers(){
+  const box=document.getElementById('layers');box.innerHTML='';
+  const elements=[...svg.querySelectorAll('.design-element')];
+  elements.reverse().forEach((el,index)=>{
+    const row=document.createElement('div');row.className='layer'+(el===selected?' selected':'');
+    const graphic=el.querySelector('text,rect,circle,polygon,line,path');
+    let label=graphic?.tagName==='text'?graphic.textContent:
+      graphic?.tagName==='circle'?'Doira':
+      graphic?.tagName==='rect'?'Kvadrat':
+      graphic?.tagName==='line'?'Chiziq':
+      'Shakl';
+    const span=document.createElement('span');span.textContent=label||'Element';
+    const del=document.createElement('button');del.textContent='×';
+    del.onclick=(e)=>{e.stopPropagation();if(selected===el)selected=null;el.remove();refreshLayers();updateControls()};
+    row.append(span,del);row.onclick=()=>selectElement(el);box.appendChild(row);
+  });
+  if(!elements.length)box.innerHTML='<small style="color:#8490a6">Hali element yo‘q.</small>';
+}
+function setBackground(color){
+  let bg=svg.querySelector(':scope > rect[data-background="true"]');
+  if(!bg){
+    bg=document.createElementNS('http://www.w3.org/2000/svg','rect');
+    bg.setAttribute('data-background','true');
+    bg.setAttribute('width','700');bg.setAttribute('height','500');
+    svg.insertBefore(bg,svg.firstChild);
+  }
+  bg.setAttribute('fill',color);
+}
+function pointFromEvent(e){
+  const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;
+  return p.matrixTransform(svg.getScreenCTM().inverse());
+}
+svg.addEventListener('pointerdown',e=>{
+  const el=e.target.closest('.design-element');
+  if(!el)return;
+  e.preventDefault();selectElement(el);
+  const p=pointFromEvent(e);
+  drag={el,x:p.x,y:p.y,transform:el.getAttribute('transform')||''};
+  svg.setPointerCapture(e.pointerId);
+});
+svg.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  const p=pointFromEvent(e);
+  const dx=p.x-drag.x,dy=p.y-drag.y;
+  drag.el.setAttribute('transform','translate('+dx+' '+dy+') '+drag.transform);
+});
+svg.addEventListener('pointerup',()=>{drag=null});
+svg.addEventListener('pointercancel',()=>{drag=null});
+
+function cleanSVG(){
+  const clone=svg.cloneNode(true);
+  clone.querySelectorAll('.chosen').forEach(el=>el.classList.remove('chosen'));
+  clone.setAttribute('xmlns','http://www.w3.org/2000/svg');
+  return new XMLSerializer().serializeToString(clone);
+}
+function downloadFile(blob,name){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function downloadSVG(){
+  downloadFile(new Blob([cleanSVG()],{type:'image/svg+xml'}),'star-logo.svg');
+  showToast('SVG fayl tayyor!');
+}
+function downloadPNG(){
+  const source=cleanSVG();
+  const blob=new Blob([source],{type:'image/svg+xml;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const img=new Image();
+  img.onload=()=>{
+    const canvas=document.createElement('canvas');
+    canvas.width=2100;canvas.height=1500;
+    const ctx=canvas.getContext('2d');
+    ctx.drawImage(img,0,0,2100,1500);
+    canvas.toBlob(png=>{
+      if(png)downloadFile(png,'star-logo.png');
+      URL.revokeObjectURL(url);
+      showToast('PNG logotip yuklab olindi!');
+    },'image/png');
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);showToast('Eksportda xatolik. Qayta urinib ko‘ring.')};
+  img.src=url;
+}
+function saveProject(){
+  try{
+    localStorage.setItem('starLogoProject',cleanSVG());
+    showToast('Loyiha ushbu brauzerda saqlandi!');
+  }catch(e){showToast('Saqlash amalga oshmadi.')};
+}
+function loadProject(){
+  const data=localStorage.getItem('starLogoProject');
+  if(!data)return;
+  try{svg.innerHTML=data;selected=null;refreshLayers()}catch(e){}
+}
+function clearCanvas(){
+  if(!confirm('Barcha elementlarni o‘chirishni xohlaysizmi?'))return;
+  svg.innerHTML='<rect width="700" height="500" fill="#ffffff" data-background="true"/>';
+  selected=null;refreshLayers();updateControls();
+}
+function useTemplate(type){
+  clearTemplate();
+  const ns='http://www.w3.org/2000/svg';
+  let g=document.createElementNS(ns,'g');
+  let shape=document.createElementNS(ns,'text');
+  shape.setAttribute('x',350);shape.setAttribute('y',270);
+  shape.setAttribute('text-anchor','middle');
+  shape.setAttribute('font-size',type==='letter'?180:145);
+  shape.setAttribute('font-weight','900');shape.setAttribute('font-family','Arial');
+  shape.setAttribute('fill','#2864e8');
+  const symbols={star:'★',circle:'◉',letter:'A',diamond:'◆',wave:'〰',crown:'♛'};
+  shape.textContent=symbols[type]||'★';g.appendChild(shape);addElement(g);
+  let sub=document.createElementNS(ns,'text');
+  sub.setAttribute('x',350);sub.setAttribute('y',345);
+  sub.setAttribute('text-anchor','middle');sub.setAttribute('font-size',30);
+  sub.setAttribute('font-weight','bold');sub.setAttribute('fill','#172b55');
+  sub.textContent='YOUR BRAND';addElement(sub);
+  showPage('editor');
+  showToast('Shablon muharrirga joylandi!');
+}
+function clearTemplate(){
+  svg.innerHTML='<rect width="700" height="500" fill="#ffffff" data-background="true"/>';
+  selected=null;
+}
+function renderProjects(){
+  const box=document.getElementById('projectList');
+  box.innerHTML='';
+  const data=localStorage.getItem('starLogoProject');
+  if(!data){
+    box.innerHTML='<div class="feature"><h3>Hozircha loyihalar yo‘q</h3><p>Logo yarating va Saqlash tugmasini bosing.</p><button class="primary" onclick="showPage(\\'editor\\')">Logo yaratish</button></div>';
+    return;
+  }
+  const card=document.createElement('div');card.className='feature';
+  card.innerHTML='<div class="feature-icon">★</div><h3>Mening logotipim</h3><p>Brauzeringizda saqlangan loyiha.</p>';
+  const open=document.createElement('button');open.className='primary';open.textContent='Muharrirda ochish';
+  open.onclick=()=>{svg.innerHTML=data;selected=null;refreshLayers();showPage('editor');showToast('Loyiha ochildi')};
+  card.appendChild(open);box.appendChild(card);
+}
+loadProject();
+refreshLayers();
+</script>
+</body>
+</html>
