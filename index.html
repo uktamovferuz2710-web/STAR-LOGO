@@ -1,165 +1,1035 @@
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#2864e8">
-  <meta name="description" content="STAR LOGO — bepul onlayn logo muharriri.">
-  <title>STAR LOGO — Professional Logo Studio</title>
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STAR LOGO — Make Your Brand Shine</title>
+
+<style>
+:root {
+  --blue:#2864e8;
+  --navy:#172b55;
+  --light:#f4f7ff;
+  --white:#fff;
+  --text:#1b2b4b;
+  --muted:#7c89a5;
+  --border:#e6ebf5;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:#f7f9ff;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:3px solid #9db9ff;
+  outline-offset:2px;
+}
+header{
+  height:76px;
+  padding:0 6%;
+  background:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-size:23px;
+  font-weight:900;
+  color:var(--navy);
+  letter-spacing:-1px;
+}
+.brand-icon{
+  width:39px;height:39px;
+  border-radius:12px;
+  display:grid;place-items:center;
+  color:white;
+  background:linear-gradient(135deg,#4382ff,#1746bd);
+  box-shadow:0 6px 17px #2864e84d;
+}
+nav{display:flex;gap:8px;align-items:center}
+nav button{
+  border:0;background:transparent;
+  color:#63708b;padding:11px 14px;
+  border-radius:10px;font-weight:700;
+}
+nav button:hover,nav button.active{
+  color:var(--blue);background:#edf3ff;
+}
+.primary{
+  background:linear-gradient(135deg,#3678ff,#2053ce);
+  color:white;border:0;border-radius:12px;
+  padding:13px 20px;font-weight:800;
+  box-shadow:0 7px 18px #2864e833;
+}
+.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.secondary{
+  background:white;color:var(--navy);
+  border:1px solid var(--border);
+  border-radius:11px;padding:11px 15px;font-weight:700;
+}
+.danger{
+  background:#fff0f0;color:#d33;
+  border:0;border-radius:9px;padding:9px 12px;
+}
+.page{display:none}
+.page.active{display:block}
+.hero{
+  padding:85px 7% 75px;
+  background:
+   radial-gradient(circle at 80% 20%,#dce8ff 0,transparent 35%),
+   linear-gradient(135deg,#fff,#f0f5ff);
+  display:grid;grid-template-columns:1.1fr .9fr;
+  align-items:center;gap:50px;
+  min-height:510px;
+}
+.eyebrow{
+  color:var(--blue);font-weight:900;
+  letter-spacing:2px;font-size:12px;
+}
+.hero h1{
+  font-size:clamp(42px,6vw,70px);
+  line-height:1.03;letter-spacing:-3px;
+  color:var(--navy);margin:18px 0;
+}
+.hero h1 span{color:var(--blue)}
+.hero p{
+  font-size:17px;color:#75819a;
+  line-height:1.8;max-width:510px;
+}
+.hero-actions{display:flex;gap:12px;margin-top:27px;flex-wrap:wrap}
+.hero-art{
+  min-height:300px;border-radius:32px;
+  background:linear-gradient(145deg,#2864e8,#112c70);
+  display:grid;place-items:center;
+  box-shadow:0 25px 60px #204ebc40;
+  position:relative;overflow:hidden;
+}
+.hero-art:before,.hero-art:after{
+  content:"";position:absolute;border:1px solid #ffffff30;
+  border-radius:50%;width:310px;height:310px;
+}
+.hero-art:after{width:420px;height:420px}
+.hero-star{font-size:130px;color:white;z-index:1;text-shadow:0 10px 30px #0005}
+.section{padding:65px 7%}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-size:34px;color:var(--navy);margin:8px}
+.section-title p{color:var(--muted)}
+.features{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.feature{
+  background:white;border:1px solid var(--border);
+  border-radius:19px;padding:25px;
+  box-shadow:0 7px 25px #1c39700a;
+}
+.feature-icon{
+  width:48px;height:48px;border-radius:14px;
+  background:#edf3ff;color:var(--blue);
+  display:grid;place-items:center;font-size:23px;
+}
+.feature h3{color:var(--navy)}
+.feature p{color:var(--muted);line-height:1.7}
+.templates{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.template{
+  background:white;border:1px solid var(--border);
+  padding:14px;border-radius:17px;
+}
+.template-preview{
+  height:150px;border-radius:12px;
+  display:grid;place-items:center;
+  font-size:60px;font-weight:900;
+  margin-bottom:13px;
+}
+.template button{width:100%;margin-top:10px}
+.page-heading{padding:45px 7% 20px}
+.page-heading h1{color:var(--navy);font-size:38px}
+.page-heading p{color:var(--muted)}
+.editor-layout{
+  padding:20px 3%;
+  display:grid;
+  grid-template-columns:220px minmax(280px,1fr) 245px;
+  gap:15px;align-items:start;
+}
+.panel{
+  background:white;border:1px solid var(--border);
+  border-radius:16px;padding:15px;
+}
+.panel h3{font-size:14px;color:var(--navy);margin:5px 0 15px}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tool{
+  border:1px solid var(--border);background:#fff;
+  padding:12px 5px;border-radius:10px;
+  color:var(--navy);font-size:12px;font-weight:700;
+}
+.tool:hover,.tool.selected{background:#edf3ff;border-color:#9ab8ff;color:var(--blue)}
+.field{margin:13px 0}
+.field label{display:block;font-size:12px;font-weight:800;color:#64718d;margin-bottom:7px}
+.field input,.field select{
+  width:100%;border:1px solid var(--border);
+  border-radius:9px;padding:10px;background:white;color:var(--text);
+}
+.field input[type=color]{height:43px;padding:4px}
+.canvas-area{
+  background:#eaf0fa;border-radius:16px;
+  padding:25px;min-height:560px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+#logoCanvas{
+  width:100%;max-width:700px;
+  background:white;
+  box-shadow:0 10px 35px #233c701a;
+  touch-action:none;
+  border-radius:3px;
+}
+.canvas-toolbar{
+  display:flex;gap:8px;flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.canvas-toolbar button{font-size:12px;padding:10px 12px}
+.layer-list{display:flex;flex-direction:column;gap:7px}
+.layer{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:6px;padding:9px;border:1px solid var(--border);
+  border-radius:9px;font-size:12px;cursor:pointer;
+}
+.layer.active{border-color:var(--blue);background:#edf3ff}
+.layer span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.layer button{border:0;background:#fff0f0;color:#d33;border-radius:6px}
+.project-list{
+  padding:10px 7% 70px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.project-card{
+  background:white;padding:15px;border:1px solid var(--border);
+  border-radius:16px;
+}
+.project-preview{
+  height:145px;background:#f1f5ff;
+  border-radius:10px;display:grid;place-items:center;
+  overflow:hidden;
+}
+.project-preview svg{width:100%;height:100%}
+.project-card h3{color:var(--navy)}
+.project-card p{color:var(--muted);font-size:12px}
+.project-actions{display:flex;gap:8px}
+.project-actions button{flex:1}
+.empty{
+  grid-column:1/-1;text-align:center;
+  padding:55px 15px;color:var(--muted);
+}
+footer{
+  background:#142957;color:#c5d2f1;
+  text-align:center;padding:30px;
+}
+.toast{
+  position:fixed;bottom:25px;left:50%;
+  transform:translate(-50%,20px);
+  background:#142957;color:white;
+  padding:13px 20px;border-radius:12px;
+  opacity:0;pointer-events:none;
+  transition:.25s;z-index:99;
+  box-shadow:0 10px 30px #0003;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){
+  .editor-layout{grid-template-columns:190px 1fr}
+  .editor-layout .right-panel{grid-column:1/-1}
+  .hero{grid-template-columns:1fr}
+  .features,.templates,.project-list{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  header{padding:0 4%;height:auto;min-height:68px;flex-wrap:wrap}
+  nav{width:100%;overflow:auto;padding-bottom:8px}
+  nav button{padding:9px;font-size:12px}
+  .hero{padding:50px 6%}
+  .hero h1{letter-spacing:-2px}
+  .features,.templates,.project-list{grid-template-columns:1fr}
+  .editor-layout{grid-template-columns:1fr;padding:12px}
+  .editor-layout .right-panel{grid-column:auto}
+  .canvas-area{min-height:300px;padding:10px}
+  .page-heading{padding:30px 6% 10px}
+}
+</style>
 </head>
+
 <body>
-<header class="nav">
-  <a class="brand" href="#" onclick="showPage('home');return false">
-    <span class="brand-icon">★</span><span>STAR <b>LOGO</b></span>
-  </a>
-  <button class="menu-btn" type="button" aria-label="Menyuni ochish" onclick="toggleMenu()">☰</button>
-  <nav class="navlinks" id="navlinks">
-    <button class="active" data-page="home" onclick="showPage('home')">Bosh sahifa</button>
-    <button data-page="editor" onclick="showPage('editor')">Logo yaratish</button>
-    <button data-page="templates" onclick="showPage('templates')">Shablonlar</button>
-    <button data-page="projects" onclick="showPage('projects')">Mening logolarim</button>
+
+<header>
+  <div class="brand">
+    <div class="brand-icon">★</div>
+    STAR LOGO
+  </div>
+  <nav>
+    <button class="active" onclick="showPage('home',this)">Bosh sahifa</button>
+    <button onclick="showPage('editor',this)">Logo yaratish</button>
+    <button onclick="showPage('templates',this)">Shablonlar</button>
+    <button onclick="showPage('projects',this)">Mening logolarim</button>
   </nav>
-  <button class="nav-cta" onclick="showPage('editor')">Bepul boshlash →</button>
 </header>
 
 <main>
-  <section class="page active" id="home">
-    <div class="hero">
-      <div class="hero-copy">
-        <div class="eyebrow">✦ PROFESSIONAL LOGO STUDIO</div>
-        <h1>Brendingizga <span>yulduz</span> bo‘ling.</h1>
-        <p>O‘z g‘oyangizni unutilmas logotipga aylantiring. Shakllar, ranglar va matnlar yordamida o‘z dizayningizni yarating.</p>
-        <div class="hero-actions">
-          <button class="primary" onclick="showPage('editor')">✦ Logo yaratish</button>
-          <button class="secondary" onclick="showPage('templates')">Shablonlarni ko‘rish</button>
-        </div>
+
+<section id="home" class="page active">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">PROFESSIONAL LOGO STUDIO</div>
+      <h1>Make Your<br><span>Brand Shine.</span></h1>
+      <p>
+        O'z brendingiz uchun ajoyib logotip yarating.
+        G'oyangizni tanlang, ranglarni o'zgartiring va
+        professional logotipingizni tayyorlang.
+      </p>
+      <div class="hero-actions">
+        <button class="primary" onclick="showPage('editor')">✦ Logo yaratish</button>
+        <button class="secondary" onclick="showPage('templates')">Shablonlarni ko'rish</button>
       </div>
-      <div class="hero-art">
-        <div class="orbit"></div>
-        <div class="floating float-one">✦ CREATE</div>
-        <div class="floating float-two">DESIGN</div>
-        <div class="floating float-three">YOUR BRAND</div>
-        <div class="hero-logo"><div><strong>★</strong><small>STAR LOGO</small></div></div>
+    </div>
+    <div class="hero-art"><div class="hero-star">★</div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">
+      <div class="eyebrow">IMKONIYATLAR</div>
+      <h2>STAR LOGO imkoniyatlari</h2>
+      <p>Kerakli vositalar bitta joyda.</p>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">✎</div>
+        <h3>Professional muharrir</h3>
+        <p>Matn, shakl, rang va o'lchamlarni o'zingiz boshqaring.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">✦</div>
+        <h3>Tayyor shablonlar</h3>
+        <p>Bir nechta boshlang'ich dizayndan foydalaning.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">⇩</div>
+        <h3>Yuklab olish</h3>
+        <p>Logotipingizni PNG yoki SVG ko'rinishida saqlang.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="templates" class="page">
+  <div class="page-heading">
+    <div class="eyebrow">DESIGN LIBRARY</div>
+    <h1>Logo shablonlari</h1>
+    <p>Shablonni tanlang va muharrirda o'zgartiring.</p>
+  </div>
+  <div class="section templates">
+    <div class="template">
+      <div class="template-preview" style="background:#142957;color:#fff">★</div>
+      <h3>Royal Star</h3>
+      <button class="primary" onclick="useTemplate('star')">Shablonni ishlatish</button>
+    </div>
+    <div class="template">
+      <div class="template-preview" style="background:#eaf0ff;color:#2864e8">◉</div>
+      <h3>Blue Circle</h3>
+      <button class="primary" onclick="useTemplate('circle')">Shablonni ishlatish</button>
+    </div>
+    <div class="template">
+      <div class="template-preview" style="background:#fff1e8;color:#e87830">A</div>
+      <h3>Letter Mark</h3>
+      <button class="primary" onclick="useTemplate('letter')">Shablonni ishlatish</button>
+    </div>
+    <div class="template">
+      <div class="template-preview" style="background:#e8fff6;color:#139a72">◆</div>
+      <h3>Diamond</h3>
+      <button class="primary" onclick="useTemplate('diamond')">Shablonni ishlatish</button>
+    </div>
+    <div class="template">
+      <div class="template-preview" style="background:#fff0f5;color:#d4487b">〰</div>
+      <h3>Wave</h3>
+      <button class="primary" onclick="useTemplate('wave')">Shablonni ishlatish</button>
+    </div>
+    <div class="template">
+      <div class="template-preview" style="background:#f3edff;color:#7444d7">♛</div>
+      <h3>Royal Crown</h3>
+      <button class="primary" onclick="useTemplate('crown')">Shablonni ishlatish</button>
+    </div>
+  </div>
+</section>
+
+<section id="editor" class="page">
+  <div class="page-heading">
+    <div class="eyebrow">CREATIVE WORKSPACE</div>
+    <h1>Logo muharriri</h1>
+    <p>Element qo'shing, tanlang va sichqoncha bilan suring.</p>
+  </div>
+
+  <div class="editor-layout">
+    <aside class="panel">
+      <h3>✦ ELEMENT QO'SHISH</h3>
+      <div class="tool-grid">
+        <button class="tool" onclick="addText()">T Matn</button>
+        <button class="tool" onclick="addShape('rect')">▰ Kvadrat</button>
+        <button class="tool" onclick="addShape('circle')">● Doira</button>
+        <button class="tool" onclick="addShape('triangle')">▲ Uchburchak</button>
+        <button class="tool" onclick="addShape('star')">★ Yulduz</button>
+        <button class="tool" onclick="addShape('line')">／ Chiziq</button>
+      </div>
+
+      <hr style="border:0;border-top:1px solid var(--border);margin:20px 0">
+      <h3>FON RANGI</h3>
+      <div class="field">
+        <input type="color" id="bgColor" value="#ffffff" onchange="setBackground(this.value)">
+      </div>
+      <button class="secondary" style="width:100%" onclick="clearCanvas()">✕ Ish maydonini tozalash</button>
+    </aside>
+
+    <div>
+      <div class="canvas-toolbar">
+        <button class="secondary" onclick="saveProject()">Saqlash</button>
+        <button class="secondary" onclick="downloadPNG()">PNG ↓</button>
+        <button class="secondary" onclick="downloadSVG()">SVG ↓</button>
+      </div>
+      <div class="canvas-area">
+        <svg id="logoCanvas" viewBox="0 0 700 500"
+             xmlns="http://www.w3.org/2000/svg">
+          <rect data-background="true" width="700" height="500" fill="#ffffff"/>
+          <g class="design-element" data-id="welcome" data-label="STAR LOGO">
+            <text x="350" y="245" text-anchor="middle"
+                  font-size="65" font-weight="900"
+                  font-family="Arial" fill="#2864e8">STAR</text>
+            <text x="350" y="295" text-anchor="middle"
+                  font-size="25" font-weight="bold"
+                  font-family="Arial" fill="#172b55">YOUR BRAND</text>
+          </g>
+        </svg>
       </div>
     </div>
 
-    <section class="section">
-      <div class="section-head">
-        <h2>Dunyo brendlaridan ilhom oling</h2>
-        <p>Turli brendlar logotiplari namoyish vitrinasida.</p>
+    <aside class="panel right-panel">
+      <h3>✎ ELEMENT SOZLAMALARI</h3>
+
+      <div class="field">
+        <label>Matn</label>
+        <input id="textValue" type="text" placeholder="Matnni kiriting"
+               oninput="updateSelectedText()">
       </div>
-      <div class="showcase">
-        <div class="brand-ring">
-          <div class="brand-tile"><b class="nike">NIKE</b><small>SPORT</small></div>
-          <div class="brand-tile"><b class="adidas">adidas</b><small>SPORT STYLE</small></div>
-          <div class="brand-tile"><b>APPLE</b><small>TECHNOLOGY</small></div>
-          <div class="brand-tile"><b class="lego">LEGO</b><small>CREATIVITY</small></div>
-          <div class="brand-tile"><b class="sony">SONY</b><small>ENTERTAINMENT</small></div>
-          <div class="brand-tile"><b class="nasa">NASA</b><small>SPACE</small></div>
-        </div>
-        <p class="note">Brend nomlari namoyish va ilhom uchun. STAR LOGO ushbu kompaniyalar bilan bog‘liq emas.</p>
+      <div class="field">
+        <label>Rang</label>
+        <input id="colorValue" type="color" value="#2864e8"
+               onchange="updateColor()">
       </div>
-    </section>
-
-    <section class="section">
-      <div class="section-head"><h2>G‘oyangizni logotipga aylantiring</h2><p>Kerakli vositalar bitta joyda.</p></div>
-      <div class="features">
-        <article class="feature"><div class="feature-icon">✎</div><h3>Professional muharrir</h3><p>Matnlar, shakllar va ranglarni o‘zingiz xohlagandek joylashtiring.</p></article>
-        <article class="feature"><div class="feature-icon">◇</div><h3>Ijodiy imkoniyatlar</h3><p>Oddiy shakllardan boshlab o‘ziga xos dizaynlar yarating.</p></article>
-        <article class="feature"><div class="feature-icon">↓</div><h3>PNG va SVG eksport</h3><p>Tayyor logotipingizni sifatli rasm yoki vektor fayl sifatida yuklab oling.</p></article>
+      <div class="field">
+        <label>O'lcham</label>
+        <input id="sizeValue" type="number" min="5" max="300" value="48"
+               onchange="updateSize()">
       </div>
-    </section>
-  </section>
+      <div class="field">
+        <label>Shrift</label>
+        <select id="fontValue" onchange="updateFont()">
+          <option value="Arial">Arial</option>
+          <option value="Georgia">Georgia</option>
+          <option value="Verdana">Verdana</option>
+          <option value="Impact">Impact</option>
+          <option value="Trebuchet MS">Trebuchet MS</option>
+        </select>
+      </div>
 
-  <section class="page" id="editor">
-    <div class="page-title"><h1>Logo muharriri</h1><p>Element qo‘shing, tanlang, suring va logotipingizni yuklab oling.</p></div>
-    <div class="editor-layout">
-      <aside class="panel">
-        <h3>✦ Dizayn vositalari</h3>
-        <div class="tool-grid">
-          <button class="tool" onclick="addText()">＋ Matn</button>
-          <button class="tool" onclick="addShape('rect')">□ Kvadrat</button>
-          <button class="tool" onclick="addShape('circle')">○ Doira</button>
-          <button class="tool" onclick="addShape('triangle')">△ Uchburchak</button>
-          <button class="tool" onclick="addShape('star')">☆ Yulduz</button>
-          <button class="tool" onclick="addShape('line')">／ Chiziq</button>
-        </div>
-        <div class="field"><label for="textValue">Matnni o‘zgartirish</label><input id="textValue" type="text" placeholder="Matn kiriting" oninput="updateSelectedText()"></div>
-        <div class="field"><label for="colorValue">Element rangi</label><input id="colorValue" type="color" value="#2864e8" oninput="updateColor()"></div>
-        <div class="field"><label for="sizeValue">O‘lcham</label><input id="sizeValue" type="range" min="12" max="130" value="48" oninput="updateSize()"></div>
-        <div class="field"><label for="fontValue">Shrift</label>
-          <select id="fontValue" onchange="updateFont()">
-            <option value="Arial">Arial</option><option value="Georgia">Georgia</option>
-            <option value="Verdana">Verdana</option><option value="Trebuchet MS">Trebuchet</option>
-            <option value="Courier New">Courier New</option>
-          </select>
-        </div>
-        <button class="tool full" onclick="deleteSelected()">✕ Tanlangan elementni o‘chirish</button>
-        <p class="hint">Elementni tanlang va sichqoncha yoki barmoq bilan suring. Matnni o‘zgartirish uchun avval matn elementini tanlang.</p>
-      </aside>
+      <button class="danger" style="width:100%" onclick="deleteSelected()">Tanlangan elementni o'chirish</button>
 
-      <section class="workspace">
-        <div class="workspace-top">
-          <strong>LOGO CANVAS · 700 × 500</strong>
-          <div class="workspace-buttons"><button onclick="clearCanvas()">Tozalash</button><button onclick="saveProject()">Saqlash</button></div>
-        </div>
-        <div class="canvas-wrap">
-          <svg id="logoCanvas" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500" role="img" aria-label="Logo yaratish maydoni">
-            <rect data-background="true" width="700" height="500" fill="#ffffff"/>
-            <g data-id="starter-star" class="design-element" data-label="Yulduz">
-              <polygon points="350,105 374,160 434,164 388,203 402,262 350,231 298,262 312,203 266,164 326,160" fill="#2864e8"/>
-            </g>
-            <g data-id="starter-text" class="design-element" data-label="STAR LOGO">
-              <text x="350" y="325" text-anchor="middle" font-size="58" font-weight="900" font-family="Arial" fill="#172b55">STAR LOGO</text>
-            </g>
-            <g data-id="starter-sub" class="design-element" data-label="YOUR BRAND">
-              <text x="350" y="365" text-anchor="middle" font-size="17" letter-spacing="7" font-family="Arial" fill="#71809c">YOUR BRAND</text>
-            </g>
-          </svg>
-        </div>
-        <div class="canvas-actions">
-          <button onclick="saveProject()">Saqlash</button>
-          <button onclick="downloadSVG()">SVG yuklash</button>
-          <button class="export" onclick="downloadPNG()">↓ PNG yuklab olish</button>
-        </div>
-      </section>
+      <hr style="border:0;border-top:1px solid var(--border);margin:18px 0">
+      <h3>QATLAMLAR</h3>
+      <div id="layers" class="layer-list"></div>
+      <div style="display:flex;gap:7px;margin-top:12px">
+        <button class="secondary" style="flex:1" onclick="moveLayer(-1)">↑ Oldinga</button>
+        <button class="secondary" style="flex:1" onclick="moveLayer(1)">↓ Orqaga</button>
+      </div>
+    </aside>
+  </div>
+</section>
 
-      <aside class="panel right-panel">
-        <h3>☷ Qatlamlar</h3>
-        <div id="layers" class="layer-list"></div>
-        <p class="hint">Qatlam nomini bosing va tanlang. × tugmasi elementni o‘chiradi.</p>
-        <div class="field"><label for="bgColor">Fon rangi</label><input id="bgColor" type="color" value="#ffffff" onchange="setBackground(this.value)"></div>
-        <button class="tool full" onclick="deselect()">Tanlovni bekor qilish</button>
-        <button class="tool full layer-up" onclick="moveLayer(-1)">↑ Qatlamni oldinga</button>
-        <button class="tool full" onclick="moveLayer(1)">↓ Qatlamni orqaga</button>
-      </aside>
-    </div>
-  </section>
+<section id="projects" class="page">
+  <div class="page-heading">
+    <div class="eyebrow">YOUR CREATIONS</div>
+    <h1>Mening logolarim</h1>
+    <p>Saqlangan loyihalaringiz shu yerda ko'rinadi.</p>
+  </div>
+  <div id="projectList" class="project-list"></div>
+</section>
 
-  <section class="page" id="templates">
-    <div class="page-title"><h1>Logo shablonlari</h1><p>Birini tanlang va muharrirda o‘zgartiring.</p></div>
-    <div class="templates">
-      <button class="template" onclick="useTemplate('star')"><span class="template-art">★</span><h3>Star Brand</h3><p>Yulduzli belgi</p></button>
-      <button class="template" onclick="useTemplate('circle')"><span class="template-art">◉</span><h3>Modern Circle</h3><p>Minimal doira</p></button>
-      <button class="template" onclick="useTemplate('letter')"><span class="template-art">A</span><h3>Letter Mark</h3><p>Harfli logo</p></button>
-      <button class="template" onclick="useTemplate('diamond')"><span class="template-art">◆</span><h3>Diamond</h3><p>Geometrik dizayn</p></button>
-      <button class="template" onclick="useTemplate('wave')"><span class="template-art">〰</span><h3>Wave</h3><p>Erkin uslub</p></button>
-      <button class="template" onclick="useTemplate('crown')"><span class="template-art">♛</span><h3>Royal</h3><p>Premium uslub</p></button>
-    </div>
-  </section>
-
-  <section class="page" id="projects">
-    <div class="page-title"><h1>Mening logolarim</h1><p>Brauzeringizda saqlangan loyihalaringiz.</p></div>
-    <div class="section projects-section"><div id="projectList" class="features"></div></div>
-  </section>
 </main>
 
-<footer class="footer">
-  <div><div class="brand footer-brand"><span class="brand-icon">★</span><span>STAR LOGO</span></div><small>Make Your Brand Shine.</small></div>
-  <small>© 2026 STAR LOGO. All rights reserved.</small>
+<footer>
+  <div class="brand" style="justify-content:center;color:white">
+    <div class="brand-icon">★</div> STAR LOGO
+  </div>
+  <p>Make Your Brand Shine.</p>
+  <small>STAR LOGO © 2026</small>
 </footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="js/app.js" defer></script>
+
+<div id="toast" class="toast"></div>
+
+<script>
+'use strict';
+
+const svg = document.getElementById('logoCanvas');
+const STORAGE_KEY = 'starLogoProjects_v3';
+let selected = null;
+let dragState = null;
+let toastTimer = null;
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+function showPage(name, button) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(name).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  if (button) button.classList.add('active');
+  if (name === 'projects') renderProjects();
+  if (name === 'editor') refreshLayers();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function makeId() {
+  return 'item-' + Date.now() + '-' + Math.random().toString(36).slice(2,8);
+}
+
+function setAttrs(el, attrs) {
+  Object.entries(attrs).forEach(([k,v]) => el.setAttribute(k,String(v)));
+}
+
+function addElement(node, label) {
+  node.dataset.id = makeId();
+  node.dataset.label = label || 'Element';
+  node.classList.add('design-element');
+  svg.appendChild(node);
+  selectElement(node);
+  showToast('Element qo‘shildi.');
+}
+
+function addText() {
+  const value = prompt('Logotip matnini kiriting:', 'MY BRAND');
+  if (value === null || !value.trim()) return;
+
+  const group = document.createElementNS(svg.namespaceURI,'g');
+  const text = document.createElementNS(svg.namespaceURI,'text');
+  setAttrs(text,{
+    x:350,y:250,'text-anchor':'middle',
+    'font-size':48,'font-weight':'bold',
+    'font-family':'Arial',
+    fill:document.getElementById('colorValue').value
+  });
+  text.textContent = value.trim();
+  group.appendChild(text);
+  addElement(group,value.trim().slice(0,25));
+}
+
+function addShape(type) {
+  const ns = svg.namespaceURI;
+  const group = document.createElementNS(ns,'g');
+  const color = document.getElementById('colorValue').value;
+  let shape;
+
+  if(type === 'rect') {
+    shape = document.createElementNS(ns,'rect');
+    setAttrs(shape,{x:275,y:175,width:150,height:150,rx:12,fill:color});
+  }
+  if(type === 'circle') {
+    shape = document.createElementNS(ns,'circle');
+    setAttrs(shape,{cx:350,cy:250,r:75,fill:color});
+  }
+  if(type === 'triangle') {
+    shape = document.createElementNS(ns,'polygon');
+    setAttrs(shape,{points:'350,155 445,330 255,330',fill:color});
+  }
+  if(type === 'star') {
+    shape = document.createElementNS(ns,'polygon');
+    setAttrs(shape,{points:'350,145 375,220 455,220 390,267 415,345 350,298 285,345 310,267 245,220 325,220',fill:color});
+  }
+  if(type === 'line') {
+    shape = document.createElementNS(ns,'line');
+    setAttrs(shape,{x1:240,y1:250,x2:460,y2:250,stroke:color,'stroke-width':10,'stroke-linecap':'round'});
+  }
+
+  if(!shape) return;
+  group.appendChild(shape);
+  addElement(group,type);
+}
+
+function getGraphic(element=selected) {
+  return element?.querySelector('text,rect,circle,polygon,line,path,ellipse') || null;
+}
+
+function selectElement(element) {
+  if(selected) selected.classList.remove('chosen');
+  selected = element;
+  if(selected) selected.classList.add('chosen');
+  updateControls();
+  refreshLayers();
+}
+
+function deselect() {
+  if(selected) selected.classList.remove('chosen');
+  selected = null;
+  updateControls();
+  refreshLayers();
+}
+
+function updateControls() {
+  const graphic = getGraphic();
+  const textInput = document.getElementById('textValue');
+  if(!graphic) {
+    textInput.value = '';
+    return;
+  }
+
+  const isText = graphic.tagName.toLowerCase() === 'text';
+  textInput.value = isText ? graphic.textContent : '';
+
+  const color = graphic.getAttribute('fill') ||
+                graphic.getAttribute('stroke') || '#2864e8';
+
+  if(/^#[0-9a-f]{6}$/i.test(color)) {
+    document.getElementById('colorValue').value = color;
+  }
+
+  document.getElementById('sizeValue').value =
+    graphic.getAttribute('font-size') || 48;
+
+  if(isText && graphic.getAttribute('font-family')) {
+    document.getElementById('fontValue').value =
+      graphic.getAttribute('font-family');
+  }
+}
+
+function updateSelectedText() {
+  const graphic = getGraphic();
+  if(!graphic || graphic.tagName.toLowerCase() !== 'text') return;
+  graphic.textContent = document.getElementById('textValue').value;
+  selected.dataset.label = graphic.textContent.slice(0,25) || 'Matn';
+  refreshLayers();
+}
+
+function updateColor() {
+  const graphic = getGraphic();
+  if(!graphic) return showToast('Avval elementni tanlang.');
+  const color = document.getElementById('colorValue').value;
+
+  if(graphic.hasAttribute('stroke') && !graphic.hasAttribute('fill')) {
+    graphic.setAttribute('stroke',color);
+  } else {
+    graphic.setAttribute('fill',color);
+  }
+}
+
+function updateSize() {
+  const graphic = getGraphic();
+  if(!graphic) return;
+
+  const value = Number(document.getElementById('sizeValue').value);
+  if(!Number.isFinite(value) || value < 5 || value > 300) {
+    showToast('O‘lcham 5 dan 300 gacha bo‘lishi kerak.');
+    return;
+  }
+
+  if(graphic.tagName.toLowerCase() === 'text') {
+    graphic.setAttribute('font-size',value);
+  } else {
+    const box = graphic.getBBox();
+    if(!box.width || !box.height) return;
+    const scale = value / 48;
+    const cx = box.x + box.width/2;
+    const cy = box.y + box.height/2;
+    selected.setAttribute('transform',
+      `translate(${cx-cx*scale} ${cy-cy*scale}) scale(${scale})`);
+  }
+}
+
+function updateFont() {
+  const graphic = getGraphic();
+  if(graphic?.tagName.toLowerCase() === 'text') {
+    graphic.setAttribute('font-family',
+      document.getElementById('fontValue').value);
+  }
+}
+
+function deleteSelected() {
+  if(!selected) return showToast('Avval elementni tanlang.');
+  selected.remove();
+  selected = null;
+  updateControls();
+  refreshLayers();
+  showToast('Element o‘chirildi.');
+}
+
+function refreshLayers() {
+  const box = document.getElementById('layers');
+  if(!box) return;
+  box.replaceChildren();
+
+  const elements = [...svg.querySelectorAll(':scope > .design-element')].reverse();
+
+  elements.forEach(element => {
+    const row = document.createElement('div');
+    row.className = 'layer' + (element === selected ? ' active' : '');
+
+    const label = document.createElement('span');
+    label.textContent = element.dataset.label || 'Element';
+
+    const remove = document.createElement('button');
+    remove.textContent = '×';
+    remove.title = 'O‘chirish';
+    remove.onclick = event => {
+      event.stopPropagation();
+      if(selected === element) selected = null;
+      element.remove();
+      updateControls();
+      refreshLayers();
+    };
+
+    row.append(label,remove);
+    row.onclick = () => selectElement(element);
+    box.appendChild(row);
+  });
+
+  if(!elements.length) {
+    const empty = document.createElement('small');
+    empty.textContent = 'Elementlar hali yo‘q.';
+    empty.style.color = '#8490a6';
+    box.appendChild(empty);
+  }
+}
+
+function setBackground(color) {
+  let bg = svg.querySelector(':scope > [data-background="true"]');
+  if(!bg) {
+    bg = document.createElementNS(svg.namespaceURI,'rect');
+    bg.dataset.background = 'true';
+    setAttrs(bg,{x:0,y:0,width:700,height:500});
+    svg.insertBefore(bg,svg.firstChild);
+  }
+  bg.setAttribute('fill',color);
+}
+
+function pointFromEvent(event) {
+  const point = svg.createSVGPoint();
+  point.x = event.clientX;
+  point.y = event.clientY;
+  return point.matrixTransform(svg.getScreenCTM().inverse());
+}
+
+svg.addEventListener('pointerdown',event => {
+  const element = event.target.closest('.design-element');
+
+  if(!element) {
+    if(event.target === svg || event.target.hasAttribute('data-background')) {
+      deselect();
+    }
+    return;
+  }
+
+  event.preventDefault();
+  selectElement(element);
+
+  const point = pointFromEvent(event);
+  dragState = {
+    element,
+    startX:point.x,
+    startY:point.y,
+    originalTransform:element.getAttribute('transform') || ''
+  };
+
+  svg.setPointerCapture(event.pointerId);
+});
+
+svg.addEventListener('pointermove',event => {
+  if(!dragState) return;
+  const point = pointFromEvent(event);
+  const dx = point.x - dragState.startX;
+  const dy = point.y - dragState.startY;
+  const move = `translate(${dx} ${dy})`;
+  dragState.element.setAttribute(
+    'transform',
+    `${move} ${dragState.originalTransform}`.trim()
+  );
+});
+
+svg.addEventListener('pointerup',() => {dragState=null});
+svg.addEventListener('pointercancel',() => {dragState=null});
+
+function moveLayer(direction) {
+  if(!selected) return showToast('Avval elementni tanlang.');
+  const siblings = [...svg.querySelectorAll(':scope > .design-element')];
+  const index = siblings.indexOf(selected);
+  const target = index + direction;
+  if(target < 0 || target >= siblings.length) return;
+
+  if(direction < 0) {
+    svg.insertBefore(selected,siblings[target]);
+  } else {
+    svg.insertBefore(siblings[target],selected);
+  }
+  refreshLayers();
+}
+
+function cleanSVG() {
+  const clone = svg.cloneNode(true);
+  clone.querySelectorAll('.chosen').forEach(el => el.classList.remove('chosen'));
+  clone.querySelectorAll('.design-element').forEach(el => el.classList.remove('design-element'));
+  clone.setAttribute('xmlns','http://www.w3.org/2000/svg');
+  return new XMLSerializer().serializeToString(clone);
+}
+
+function downloadFile(blob,filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),1500);
+}
+
+function downloadSVG() {
+  downloadFile(
+    new Blob([cleanSVG()],{type:'image/svg+xml;charset=utf-8'}),
+    'star-logo.svg'
+  );
+  showToast('SVG yuklab olindi!');
+}
+
+function downloadPNG() {
+  const url = URL.createObjectURL(
+    new Blob([cleanSVG()],{type:'image/svg+xml;charset=utf-8'})
+  );
+
+  const img = new Image();
+
+  img.onload = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 2100;
+    canvas.height = 1500;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img,0,0,2100,1500);
+
+    canvas.toBlob(blob => {
+      if(blob) {
+        downloadFile(blob,'star-logo.png');
+        showToast('PNG yuklab olindi!');
+      } else {
+        showToast('PNG yaratilmadi.');
+      }
+      URL.revokeObjectURL(url);
+    },'image/png');
+  };
+
+  img.onerror = () => {
+    URL.revokeObjectURL(url);
+    showToast('PNG eksportida xatolik.');
+  };
+
+  img.src = url;
+}
+
+function getProjects() {
+  try {
+    const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    return Array.isArray(value) ? value : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveProject() {
+  const name = prompt('Loyiha nomi:', 'Mening logotipim');
+  if(name === null) return;
+
+  const projects = getProjects();
+  projects.unshift({
+    id:makeId(),
+    name:name.trim() || 'Mening logotipim',
+    svg:cleanSVG(),
+    date:new Date().toISOString()
+  });
+
+  try {
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(projects.slice(0,50)));
+    showToast('Loyiha saqlandi!');
+    renderProjects();
+  } catch {
+    showToast('Saqlash joyi to‘ldi.');
+  }
+}
+
+function openProject(id) {
+  const project = getProjects().find(p => p.id === id);
+  if(!project) return showToast('Loyiha topilmadi.');
+
+  svg.innerHTML = project.svg;
+  selected = null;
+  showPage('editor');
+  updateControls();
+  refreshLayers();
+  showToast('Loyiha ochildi!');
+}
+
+function deleteProject(id) {
+  const project = getProjects().find(p => p.id === id);
+  if(!project || !confirm('Bu loyihani o‘chirmoqchimisiz?')) return;
+
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(getProjects().filter(p => p.id !== id))
+  );
+  renderProjects();
+  showToast('Loyiha o‘chirildi.');
+}
+
+function renderProjects() {
+  const box = document.getElementById('projectList');
+  box.replaceChildren();
+  const projects = getProjects();
+
+  if(!projects.length) {
+    const empty = document.createElement('div');
+    empty.className = 'empty';
+    empty.innerHTML = '<h2>Hali loyiha yo‘q</h2><p>Logo yarating va Saqlash tugmasini bosing.</p>';
+    box.appendChild(empty);
+    return;
+  }
+
+  projects.forEach(project => {
+    const card = document.createElement('article');
+    card.className = 'project-card';
+
+    const preview = document.createElement('div');
+    preview.className = 'project-preview';
+    const image = document.createElement('img');
+    image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(project.svg);
+    image.style.width = '100%';
+    image.style.height = '100%';
+    image.style.objectFit = 'contain';
+    preview.appendChild(image);
+
+    const title = document.createElement('h3');
+    title.textContent = project.name;
+
+    const date = document.createElement('p');
+    date.textContent = new Date(project.date).toLocaleString('uz-UZ');
+
+    const actions = document.createElement('div');
+    actions.className = 'project-actions';
+
+    const open = document.createElement('button');
+    open.className = 'primary';
+    open.textContent = 'Ochish';
+    open.onclick = () => openProject(project.id);
+
+    const remove = document.createElement('button');
+    remove.className = 'danger';
+    remove.textContent = 'O‘chirish';
+    remove.onclick = () => deleteProject(project.id);
+
+    actions.append(open,remove);
+    card.append(preview,title,date,actions);
+    box.appendChild(card);
+  });
+}
+
+function clearCanvas() {
+  if(!confirm('Barcha elementlarni o‘chirasizmi?')) return;
+
+  svg.innerHTML = '<rect data-background="true" width="700" height="500" fill="#ffffff"/>';
+  selected = null;
+  document.getElementById('bgColor').value = '#ffffff';
+  updateControls();
+  refreshLayers();
+  showToast('Ish maydoni tozalandi.');
+}
+
+function useTemplate(type) {
+  const ns = svg.namespaceURI;
+
+  svg.innerHTML = '<rect data-background="true" width="700" height="500" fill="#ffffff"/>';
+  selected = null;
+
+  const symbols = {
+    star:'★',circle:'◉',letter:'A',
+    diamond:'◆',wave:'〰',crown:'♛'
+  };
+
+  const group = document.createElementNS(ns,'g');
+  const mark = document.createElementNS(ns,'text');
+
+  setAttrs(mark,{
+    x:350,y:270,'text-anchor':'middle',
+    'font-size':type === 'letter' ? 180 : 145,
+    'font-weight':900,'font-family':'Arial',
+    fill:'#2864e8'
+  });
+
+  mark.textContent = symbols[type] || '★';
+  group.appendChild(mark);
+  addElement(group,'Belgi');
+
+  const textGroup = document.createElementNS(ns,'g');
+  const subtitle = document.createElementNS(ns,'text');
+
+  setAttrs(subtitle,{
+    x:350,y:350,'text-anchor':'middle',
+    'font-size':30,'font-weight':'bold',
+    fill:'#172b55','font-family':'Arial'
+  });
+
+  subtitle.textContent = 'YOUR BRAND';
+  textGroup.appendChild(subtitle);
+  addElement(textGroup,'YOUR BRAND');
+
+  document.getElementById('bgColor').value = '#ffffff';
+  showPage('editor');
+  showToast('Shablon tayyor!');
+}
+
+function init() {
+  refreshLayers();
+  renderProjects();
+
+  const draft = localStorage.getItem('starLogoAutosave');
+
+  if(draft) {
+    try {
+      svg.innerHTML = draft;
+      refreshLayers();
+    } catch {}
+  }
+
+  setInterval(() => {
+    try {
+      localStorage.setItem('starLogoAutosave',cleanSVG());
+    } catch {}
+  },15000);
+}
+
+document.addEventListener('DOMContentLoaded',init);
+</script>
+
 </body>
 </html>
